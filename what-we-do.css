@@ -612,7 +612,7 @@
   color: color-mix(in oklab, var(--sidebar-foreground) 70%, transparent);
 }
 }
-  .text-signal { color: var(--signal); }
+  .text-signal { color: #E69C24}
   .uppercase { text-transform: uppercase; }
   .tabular-nums { --tw-numeric-spacing: tabular-nums; font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, ); }
   .underline-offset-4 { text-underline-offset: 4px; }
@@ -1165,7 +1165,7 @@
   [data-side="right"][data-state="collapsed"] .\[\[data-side\=right\]\[data-state\=collapsed\]_\&\]\:cursor-w-resize { cursor: w-resize; }
   [data-slot="card-content"] .\[\[data-slot\=card-content\]_\&\]\:bg-transparent { background-color: transparent; }
   [data-slot="popover-content"] .\[\[data-slot\=popover-content\]_\&\]\:bg-transparent { background-color: transparent; }
-}
+};
 @property --tw-animation-delay { syntax: "*"; inherits: false; initial-value: 0s; }
 @property --tw-animation-direction { syntax: "*"; inherits: false; initial-value: normal; }
 @property --tw-animation-duration { syntax: "*"; inherits: false; }

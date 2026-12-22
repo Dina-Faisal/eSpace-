@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="520" viewBox="0 0 560 520" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">eSpace system rebuild sculpture</title>
+  <desc id="description">An animated isometric sculpture shows a new lime-green block descending into a colorful structure that remains standing, representing thoughtful software modernization.</desc>
+  <defs>
+    <radialGradient id="art-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#006aa0" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#006aa0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <style><![CDATA[
+      .art-ring { fill: none; stroke: #f6fbfd; stroke-opacity: .22; stroke-width: 1; }
+      .art-ring-dashed { stroke: #cfd445; stroke-opacity: .5; stroke-dasharray: 3 8; }
+      .art-ring-spin { transform-origin: 280px 300px; transform: scaleY(.368); }
+      .art-orbit-dot { fill: #cfd445; transform-origin: 280px 300px; animation: art-orbit 14s linear infinite; }
+      .iso-shadow { fill: #00070b; opacity: .6; filter: url(#soft-shadow); }
+      .iso-block path { stroke: #000a0f; stroke-width: 1; stroke-linejoin: round; }
+      .iso-ink .iso-top { fill: #4b5c62; }
+      .iso-ink .iso-left { fill: #0c2329; }
+      .iso-ink .iso-right { fill: #041115; }
+      .iso-blue .iso-top { fill: #4397ba; }
+      .iso-blue .iso-left { fill: #006aa0; }
+      .iso-blue .iso-right { fill: #003857; }
+      .iso-paper .iso-top { fill: #f6fbfd; }
+      .iso-paper .iso-left { fill: #c9e2eb; }
+      .iso-paper .iso-right { fill: #97c5d8; }
+      .iso-coral .iso-top { fill: #eb95c7; }
+      .iso-coral .iso-left { fill: #ed6b42; }
+      .iso-coral .iso-right { fill: #934025; }
+      .iso-lime .iso-top { fill: #aeea9b; }
+      .iso-lime .iso-left { fill: #cfd445; }
+      .iso-lime .iso-right { fill: #808227; }
+      .iso-float { animation: art-float 4.5s ease-in-out infinite; }
+      .art-guide { fill: none; stroke: #cfd445; stroke-width: 2; stroke-dasharray: 4 5; opacity: .8; }
+      .art-spark { stroke: #f6fbfd; stroke-opacity: .55; stroke-width: 1.5; stroke-linecap: round; }
+      .art-dot-lime { fill: #cfd445; }
+      .art-dot-coral { fill: #ed6b42; }
+      @keyframes art-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(22px); } }
+      @keyframes art-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .iso-float, .art-orbit-dot { animation: none; } }
+    ]]></style>
+  </defs>
+  <circle cx="280" cy="270" r="230" fill="url(#art-glow)"/>
+  <ellipse class="art-ring" cx="280" cy="300" rx="250" ry="92"/>
+  <ellipse class="art-ring art-ring-dashed" cx="280" cy="300" rx="200" ry="70"/>
+  <g class="art-ring-spin"><circle cx="530" cy="300" r="7" class="art-orbit-dot"/></g>
+  <ellipse class="iso-shadow" cx="280" cy="438" rx="170" ry="40"/>
+  <g class="iso-block iso-ink"><path class="iso-top" d="M160 338l60 -34 60 34 -60 34Z"/><path class="iso-left" d="M160 338l60 34v60l-60 -34Z"/><path class="iso-right" d="M220 372l60 -34v60l-60 34Z"/></g>
+  <g class="iso-block iso-ink"><path class="iso-top" d="M220 372l60 -34 60 34 -60 34Z"/><path class="iso-left" d="M220 372l60 34v60l-60 -34Z"/><path class="iso-right" d="M280 406l60 -34v60l-60 34Z"/></g>
+  <g class="iso-block iso-blue"><path class="iso-top" d="M280 338l60 -34 60 34 -60 34Z"/><path class="iso-left" d="M280 338l60 34v60l-60 -34Z"/><path class="iso-right" d="M340 372l60 -34v60l-60 34Z"/></g>
+  <g class="iso-block iso-blue"><path class="iso-top" d="M160 278l60 -34 60 34 -60 34Z"/><path class="iso-left" d="M160 278l60 34v60l-60 -34Z"/><path class="iso-right" d="M220 312l60 -34v60l-60 34Z"/></g>
+  <g class="iso-block iso-paper"><path class="iso-top" d="M220 312l60 -34 60 34 -60 34Z"/><path class="iso-left" d="M220 312l60 34v60l-60 -34Z"/><path class="iso-right" d="M280 346l60 -34v60l-60 34Z"/></g>
+  <g class="iso-block iso-ink"><path class="iso-top" d="M280 278l60 -34 60 34 -60 34Z"/><path class="iso-left" d="M280 278l60 34v60l-60 -34Z"/><path class="iso-right" d="M340 312l60 -34v60l-60 34Z"/></g>
+  <g class="iso-block iso-coral"><path class="iso-top" d="M220 252l60 -34 60 34 -60 34Z"/><path class="iso-left" d="M220 252l60 34v60l-60 -34Z"/><path class="iso-right" d="M280 286l60 -34v60l-60 34Z"/></g>
+  <g class="iso-block iso-lime iso-float"><path class="iso-top" d="M220 140l60 -34 60 34 -60 34Z"/><path class="iso-left" d="M220 140l60 34v60l-60 -34Z"/><path class="iso-right" d="M280 174l60 -34v60l-60 34Z"/></g>
+  <path class="art-guide" d="M280 248v40M262 262l18 22 18-22"/>
+  <path class="art-spark" d="M96 120v22M85 131h22M470 96v16M462 104h16M78 360v12M72 366h12"/>
+  <circle cx="440" cy="190" r="5" class="art-dot-lime"/>
+  <circle cx="120" cy="230" r="4" class="art-dot-coral"/>
+</svg>
