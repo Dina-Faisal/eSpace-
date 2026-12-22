@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eSpace services — modernization, AI and DevSecOps</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQzIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMTQzIDMwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMzEyXzQyNTkpIj4KPHBhdGggZD0iTTIxLjY4NjUgMjUuOTQzNUMxNS40NjUgMjcuMzYxIDkuMjc1NCAyMy40NDU4IDcuODY3MDEgMTcuMjEwNkM2LjQ1NDA3IDEwLjk3MDggMTAuMzU1NiA0Ljc2NzU1IDE2LjU3NzEgMy4zNTAwNEMxNy4zOTMgMy4xNjc3MyAxOC4xOTUyIDMuMDcyMDEgMTguOTkyOCAzLjA2MjlMMTMuMjc3MiAxNi44MDk1TDI2LjMzNTYgNS41OTI1MkwyNi4zNTg0IDUuNTY5NzNDMjYuMzE3MyA1LjUzMzI3IDI2LjI3MTggNS41MDEzNyAyNi4yMzA3IDUuNDYwMzRDMjIuODAzMiAxLjIzOTc0IDE3LjE2NTEgLTAuOTIwNjk1IDExLjUwNDIgMC4zNzM3NDRDMy41NTA3IDIuMTc4NjcgLTEuNDMxMDcgMTAuMTA5NCAwLjM2OTI5MiAxOC4wODExQzIuMTY5NjYgMjYuMDU3NCAxMC4wNzc2IDMxLjA1NzQgMTguMDM1NyAyOS4yNTI1QzIxLjgwOTYgMjguMzk1NiAyNC45MTgxIDI2LjE0ODYgMjYuOTQ2MyAyMy4xODE0QzI1LjUxMDYgMjQuNTEyMyAyMy43MjM5IDI1LjQ3ODYgMjEuNjg2NSAyNS45NDhWMjUuOTQzNVoiIGZpbGw9IiMwMDc1QTkiLz4KPHBhdGggZD0iTTcyLjQwNzYgMjIuNzY2N1YzMC4wMDAxSDY4LjQ4MzNWOC4wNzY2OEg3Mi4xMDIzVjEwLjEwOTVDNzUuMDU1OCA2LjcwNDc2IDgwLjY3MTEgNi45NDE3NyA4My41NjUzIDEwLjMwMDlDODYuMzI3NCAxMy41MDUxIDg2LjM1MDIgMTguOTkyOCA4My41Mjg5IDIyLjE2NTFDODAuNzA3NiAyNS4zMzc0IDc1LjUwMjUgMjUuNzg0MSA3Mi40MDMxIDIyLjc2NjdINzIuNDA3NlpNNzYuNjkyMSAxMS4xODk3QzcwLjc0ODYgMTEuNDg2IDcwLjc2MjMgMjAuOTgwMSA3Ni42NjkzIDIxLjMzNTZDODMuMjIzNSAyMS43Mjc1IDgzLjQzMzIgMTAuODUyNCA3Ni42OTIxIDExLjE4OTdaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik0xMDEuMTUgMTAuMjU5OVY4LjA3NjY4SDEwNC44NDZWMjQuNDI1OEgxMDEuMTVWMjIuMzE1NUMxMDAuMTU2IDIzLjQ2NDEgOTguOTU3NiAyNC4yODQ1IDk3LjQ1MzUgMjQuNjEyN0M5MC41MTE4IDI2LjEzNSA4NS44MTcyIDE5LjAwMTkgODguMjY5MyAxMi44MDMyQzkwLjI5NzYgNy42NzU1OSA5Ny4zOTg4IDYuMTA3NjggMTAxLjE1IDEwLjI1OTlaTTk1Ljg1MzcgMTEuMTg5N0M5Mi4zMDc2IDExLjQ5MDUgOTAuNzI2IDE1LjQ1NTkgOTIuMDM0MiAxOC41MDA2QzkzLjgwNzIgMjIuNjM5MSA5OS44NjkyIDIyLjExOTUgMTAwLjg3MiAxNy43MDc1QzEwMS42NTYgMTQuMjYxNyA5OS42NTQ5IDEwLjg2NjEgOTUuODUzNyAxMS4xODk3WiIgZmlsbD0iIzEyMTIxMiIvPgo8cGF0aCBkPSJNNTAuNTMzOSAxNy40OTMzSDM3Ljg2MjlDMzguNDQ2MyAyMS43Njg2IDQ0Ljg1OTMgMjIuOTQ5MSA0Ni44ODMgMTkuMTUyM0w0OS45MjMxIDIxLjA0MzlDNTAuMDE0MyAyMS4xOTg4IDQ5LjI4OTYgMjIuMDczOSA0OS4xMzkxIDIyLjI0MjZDNDYuODUxMSAyNC43OTk2IDQyLjY3MTUgMjUuMzU1NiAzOS41MDM4IDI0LjMzMDFDMzAuNTcwMyAyMS40MzEzIDMyLjgyNjUgNy4wMzc0OCA0My4xMDQ1IDcuNjk4MzhDNDguMDkwOCA4LjAxNzQzIDUxLjMyMjQgMTIuNjkzOCA1MC41MjkzIDE3LjQ5MzNINTAuNTMzOVpNNDYuODM3NCAxNC43MDg0QzQ2LjA3MTcgOS40MjU4MSAzOC42Mjg3IDkuNTM1MiAzNy44NjI5IDE0LjcwODRINDYuODM3NFoiIGZpbGw9IiMxMjEyMTIiLz4KPHBhdGggZD0iTTEyOS4zNTkgMTcuNDkzM0MxMzAuMDI5IDIxLjczMjEgMTM2LjM2OSAyMi45OTAxIDEzOC4zNzUgMTkuMTQ3OEwxNDEuNDk3IDIxLjE0NDFDMTQwLjI0MyAyMy4wNzIxIDEzOC40MzkgMjQuMjM0NCAxMzYuMTY0IDI0LjYyMThDMTMyLjQyMiAyNS4yNjQ1IDEyOC41NTcgMjQuMTQ3OCAxMjYuNjA2IDIwLjcyOTRDMTIzLjgxMiAxNS44MzQyIDEyNi4yODcgOS4xNTIzNCAxMzEuOTIxIDcuODgwNjlDMTM3LjkxNCA2LjUzMTU2IDE0Mi45MDEgMTEuMzI2NSAxNDIuMTA4IDE3LjMwMThMMTQxLjk5NCAxNy40ODg3SDEyOS4zNTlWMTcuNDkzM1pNMTM4LjMzOCAxNC43MDg0QzEzNy42MzYgOS40MDc1OCAxMzAuMTY2IDkuNTQ4ODggMTI5LjM2NCAxNC43MDg0SDEzOC4zMzhaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik0xMjMuOTI2IDEzLjA0NDhMMTIwLjQzIDE0LjMzNDdDMTE5LjYzNyAxMS45MDA3IDExNy4zNTggMTAuNzAyIDExNC44NzQgMTEuNDI2N0MxMTAuNzMxIDEyLjYzOTEgMTEwLjQ5NCAxOS4yNTcyIDExNC4zNzMgMjAuODkzNUMxMTYuODI5IDIxLjkzMjYgMTE5LjgxNSAyMC44NTcgMTIwLjQ1NyAxOC4xNjc4TDEyMy45OTQgMTkuNTMwNkMxMjQuMjA0IDE5LjgyNjkgMTIzLjAxOSAyMS42MjczIDEyMi43NTkgMjEuOTM3MkMxMTkuNzg3IDI1LjQ1MTMgMTEzLjk4NSAyNS43MzM5IDExMC41MzUgMjIuNzY2N0MxMDYuNDQyIDE5LjI0ODEgMTA2Ljc2MSAxMi4yNzkgMTExLjIyOCA5LjIyMDcxQzExNS42OTQgNi4xNjIzNyAxMjIuMzYzIDcuNzYyMTggMTIzLjkyMSAxMy4wNDQ4SDEyMy45MjZaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik02NS4yMzc4IDExLjIzNTNMNjEuNzczOSAxMi41MjUyQzYxLjUxNDEgMTAuNjA2MyA1Ny43OTAzIDEwLjA0MTEgNTYuOTc5IDExLjYxODJDNTUuODUzMiAxMy44MTA1IDU5Ljk5MTcgMTQuNDEyMSA2MS4zMDQ0IDE0Ljg0MDZDNjMuMTE4NCAxNS40MzMxIDY1LjEzNzYgMTYuMjg1NCA2NS42NDgxIDE4LjMzNjVDNjcuNDc1OCAyNS42NzkyIDU1LjA3MzggMjYuODk2MiA1Mi4zNjY0IDIxLjUwNDJDNTIuMjcwNyAyMS4zMTI4IDUxLjk2MDcgMjAuNzQzIDUyLjA3NDcgMjAuNTc5TDU1LjMzODEgMTkuMzExOUw1NS40NzAzIDE5LjM3NTdDNTYuMDc2NSAyMS4yNzYzIDU4LjIxNDEgMjEuOTgyOCA2MC4wNTEgMjEuNjEzNkM2MS44Njk2IDIxLjI0OSA2Mi40NDM5IDE5LjQ1NzcgNjAuODEyMSAxOC40MDk0QzU4LjU1MTQgMTYuOTYgNTQuMjg1MiAxNy4wOTY3IDUzLjA4MiAxNC4xNTIzQzUyLjIxNiAxMi4wMzI5IDUzLjA5MTEgOS43MzU3NSA1NS4wMzI3IDguNjE0NTFDNTcuOTkwOCA2LjkwOTg2IDY0LjE4NSA3LjMwNjQgNjUuMjMzMyAxMS4yMzA3TDY1LjIzNzggMTEuMjM1M1oiIGZpbGw9IiMxMjEyMTIiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8zMTJfNDI1OSI+CjxyZWN0IHdpZHRoPSIxNDIuMTkiIGhlaWdodD0iMzAuMDAwNCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+body{margin:0;background:#F8FAFF}
+*{box-sizing:border-box}
+a{color:#0075A9}a:hover{color:#00567D}
+.nav-link{color:#2C4457;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px;transition:background .25s,color .25s}
+.nav-link:hover{background:#E7F3FA;color:#0075A9}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;border-radius:999px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-brand{background:#0075A9;color:#fff}.btn-brand:hover{background:#00567D;color:#fff;box-shadow:0 12px 30px -10px rgba(0,117,169,.7)}
+.btn-white{background:#fff;color:#010A33}.btn-white:hover{color:#0075A9}
+.tab{cursor:pointer;font:inherit;text-align:left;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.tab:hover{transform:translateX(4px)}
+.swap{animation:swap .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:.2;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chip{transition:background .25s,color .25s,border-color .25s}
+.chip:hover{background:#0075A9;color:#fff;border-color:#0075A9}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details .plus{transition:transform .3s}
+details[open] .plus{transform:rotate(45deg)}
+.orbit{transform-origin:200px 200px;animation:spin 30s linear infinite}
+.orbit-r{transform-origin:200px 200px;animation:spin 46s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@supports (animation-timeline: view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+.step-line{transform-origin:left;animation:growX linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media (max-width:900px){.hide-sm{display:none !important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B2138; background: #F8FAFF; overflow-x: clip">
+
+<nav aria-label="Main">
+  <div class="container">
+    <a href="index.html" aria-label="eSpace home" style="display: flex; align-items: center"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQzIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMTQzIDMwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMzEyXzQyNTkpIj4KPHBhdGggZD0iTTIxLjY4NjUgMjUuOTQzNUMxNS40NjUgMjcuMzYxIDkuMjc1NCAyMy40NDU4IDcuODY3MDEgMTcuMjEwNkM2LjQ1NDA3IDEwLjk3MDggMTAuMzU1NiA0Ljc2NzU1IDE2LjU3NzEgMy4zNTAwNEMxNy4zOTMgMy4xNjc3MyAxOC4xOTUyIDMuMDcyMDEgMTguOTkyOCAzLjA2MjlMMTMuMjc3MiAxNi44MDk1TDI2LjMzNTYgNS41OTI1MkwyNi4zNTg0IDUuNTY5NzNDMjYuMzE3MyA1LjUzMzI3IDI2LjI3MTggNS41MDEzNyAyNi4yMzA3IDUuNDYwMzRDMjIuODAzMiAxLjIzOTc0IDE3LjE2NTEgLTAuOTIwNjk1IDExLjUwNDIgMC4zNzM3NDRDMy41NTA3IDIuMTc4NjcgLTEuNDMxMDcgMTAuMTA5NCAwLjM2OTI5MiAxOC4wODExQzIuMTY5NjYgMjYuMDU3NCAxMC4wNzc2IDMxLjA1NzQgMTguMDM1NyAyOS4yNTI1QzIxLjgwOTYgMjguMzk1NiAyNC45MTgxIDI2LjE0ODYgMjYuOTQ2MyAyMy4xODE0QzI1LjUxMDYgMjQuNTEyMyAyMy43MjM5IDI1LjQ3ODYgMjEuNjg2NSAyNS45NDhWMjUuOTQzNVoiIGZpbGw9IiMwMDc1QTkiLz4KPHBhdGggZD0iTTcyLjQwNzYgMjIuNzY2N1YzMC4wMDAxSDY4LjQ4MzNWOC4wNzY2OEg3Mi4xMDIzVjEwLjEwOTVDNzUuMDU1OCA2LjcwNDc2IDgwLjY3MTEgNi45NDE3NyA4My41NjUzIDEwLjMwMDlDODYuMzI3NCAxMy41MDUxIDg2LjM1MDIgMTguOTkyOCA4My41Mjg5IDIyLjE2NTFDODAuNzA3NiAyNS4zMzc0IDc1LjUwMjUgMjUuNzg0MSA3Mi40MDMxIDIyLjc2NjdINzIuNDA3NlpNNzYuNjkyMSAxMS4xODk3QzcwLjc0ODYgMTEuNDg2IDcwLjc2MjMgMjAuOTgwMSA3Ni42NjkzIDIxLjMzNTZDODMuMjIzNSAyMS43Mjc1IDgzLjQzMzIgMTAuODUyNCA3Ni42OTIxIDExLjE4OTdaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik0xMDEuMTUgMTAuMjU5OVY4LjA3NjY4SDEwNC44NDZWMjQuNDI1OEgxMDEuMTVWMjIuMzE1NUMxMDAuMTU2IDIzLjQ2NDEgOTguOTU3NiAyNC4yODQ1IDk3LjQ1MzUgMjQuNjEyN0M5MC41MTE4IDI2LjEzNSA4NS44MTcyIDE5LjAwMTkgODguMjY5MyAxMi44MDMyQzkwLjI5NzYgNy42NzU1OSA5Ny4zOTg4IDYuMTA3NjggMTAxLjE1IDEwLjI1OTlaTTk1Ljg1MzcgMTEuMTg5N0M5Mi4zMDc2IDExLjQ5MDUgOTAuNzI2IDE1LjQ1NTkgOTIuMDM0MiAxOC41MDA2QzkzLjgwNzIgMjIuNjM5MSA5OS44NjkyIDIyLjExOTUgMTAwLjg3MiAxNy43MDc1QzEwMS42NTYgMTQuMjYxNyA5OS42NTQ5IDEwLjg2NjEgOTUuODUzNyAxMS4xODk3WiIgZmlsbD0iIzEyMTIxMiIvPgo8cGF0aCBkPSJNNTAuNTMzOSAxNy40OTMzSDM3Ljg2MjlDMzguNDQ2MyAyMS43Njg2IDQ0Ljg1OTMgMjIuOTQ5MSA0Ni44ODMgMTkuMTUyM0w0OS45MjMxIDIxLjA0MzlDNTAuMDE0MyAyMS4xOTg4IDQ5LjI4OTYgMjIuMDczOSA0OS4xMzkxIDIyLjI0MjZDNDYuODUxMSAyNC43OTk2IDQyLjY3MTUgMjUuMzU1NiAzOS41MDM4IDI0LjMzMDFDMzAuNTcwMyAyMS40MzEzIDMyLjgyNjUgNy4wMzc0OCA0My4xMDQ1IDcuNjk4MzhDNDguMDkwOCA4LjAxNzQzIDUxLjMyMjQgMTIuNjkzOCA1MC41MjkzIDE3LjQ5MzNINTAuNTMzOVpNNDYuODM3NCAxNC43MDg0QzQ2LjA3MTcgOS40MjU4MSAzOC42Mjg3IDkuNTM1MiAzNy44NjI5IDE0LjcwODRINDYuODM3NFoiIGZpbGw9IiMxMjEyMTIiLz4KPHBhdGggZD0iTTEyOS4zNTkgMTcuNDkzM0MxMzAuMDI5IDIxLjczMjEgMTM2LjM2OSAyMi45OTAxIDEzOC4zNzUgMTkuMTQ3OEwxNDEuNDk3IDIxLjE0NDFDMTQwLjI0MyAyMy4wNzIxIDEzOC40MzkgMjQuMjM0NCAxMzYuMTY0IDI0LjYyMThDMTMyLjQyMiAyNS4yNjQ1IDEyOC41NTcgMjQuMTQ3OCAxMjYuNjA2IDIwLjcyOTRDMTIzLjgxMiAxNS44MzQyIDEyNi4yODcgOS4xNTIzNCAxMzEuOTIxIDcuODgwNjlDMTM3LjkxNCA2LjUzMTU2IDE0Mi45MDEgMTEuMzI2NSAxNDIuMTA4IDE3LjMwMThMMTQxLjk5NCAxNy40ODg3SDEyOS4zNTlWMTcuNDkzM1pNMTM4LjMzOCAxNC43MDg0QzEzNy42MzYgOS40MDc1OCAxMzAuMTY2IDkuNTQ4ODggMTI5LjM2NCAxNC43MDg0SDEzOC4zMzhaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik0xMjMuOTI2IDEzLjA0NDhMMTIwLjQzIDE0LjMzNDdDMTE5LjYzNyAxMS45MDA3IDExNy4zNTggMTAuNzAyIDExNC44NzQgMTEuNDI2N0MxMTAuNzMxIDEyLjYzOTEgMTEwLjQ5NCAxOS4yNTcyIDExNC4zNzMgMjAuODkzNUMxMTYuODI5IDIxLjkzMjYgMTE5LjgxNSAyMC44NTcgMTIwLjQ1NyAxOC4xNjc4TDEyMy45OTQgMTkuNTMwNkMxMjQuMjA0IDE5LjgyNjkgMTIzLjAxOSAyMS42MjczIDEyMi43NTkgMjEuOTM3MkMxMTkuNzg3IDI1LjQ1MTMgMTEzLjk4NSAyNS43MzM5IDExMC41MzUgMjIuNzY2N0MxMDYuNDQyIDE5LjI0ODEgMTA2Ljc2MSAxMi4yNzkgMTExLjIyOCA5LjIyMDcxQzExNS42OTQgNi4xNjIzNyAxMjIuMzYzIDcuNzYyMTggMTIzLjkyMSAxMy4wNDQ4SDEyMy45MjZaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik02NS4yMzc4IDExLjIzNTNMNjEuNzczOSAxMi41MjUyQzYxLjUxNDEgMTAuNjA2MyA1Ny43OTAzIDEwLjA0MTEgNTYuOTc5IDExLjYxODJDNTUuODUzMiAxMy44MTA1IDU5Ljk5MTcgMTQuNDEyMSA2MS4zMDQ0IDE0Ljg0MDZDNjMuMTE4NCAxNS40MzMxIDY1LjEzNzYgMTYuMjg1NCA2NS42NDgxIDE4LjMzNjVDNjcuNDc1OCAyNS42NzkyIDU1LjA3MzggMjYuODk2MiA1Mi4zNjY0IDIxLjUwNDJDNTIuMjcwNyAyMS4zMTI4IDUxLjk2MDcgMjAuNzQzIDUyLjA3NDcgMjAuNTc5TDU1LjMzODEgMTkuMzExOUw1NS40NzAzIDE5LjM3NTdDNTYuMDc2NSAyMS4yNzYzIDU4LjIxNDEgMjEuOTgyOCA2MC4wNTEgMjEuNjEzNkM2MS44Njk2IDIxLjI0OSA2Mi40NDM5IDE5LjQ1NzcgNjAuODEyMSAxOC40MDk0QzU4LjU1MTQgMTYuOTYgNTQuMjg1MiAxNy4wOTY3IDUzLjA4MiAxNC4xNTIzQzUyLjIxNiAxMi4wMzI5IDUzLjA5MTEgOS43MzU3NSA1NS4wMzI3IDguNjE0NTFDNTcuOTkwOCA2LjkwOTg2IDY0LjE4NSA3LjMwNjQgNjUuMjMzMyAxMS4yMzA3TDY1LjIzNzggMTEuMjM1M1oiIGZpbGw9IiMxMjEyMTIiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8zMTJfNDI1OSI+CjxyZWN0IHdpZHRoPSIxNDIuMTkiIGhlaWdodD0iMzAuMDAwNCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt="eSpace" style="height: 26px; width: auto; display: block"></a>
+    <div class="hide-sm" style="display: flex; gap: 2px; font-size: 15px">
+      <a class="nav-link" href="services.html" aria-current="page" style="background: #E7F3FA; color: #0075A9">Services</a>
+      <a class="nav-link" href="ai.html">AI at eSpace</a>
+      <a class="nav-link" href="success-stories.html">Success stories</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </div>
+    <a class="btn btn-brand" href="contact.html" style="padding: 13px 22px; font-size: 15px">Book a consultation</a>
+  </div>
+</nav>
+
+
+<!-- HERO (light) -->
+<header style="padding: 184px 24px 80px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 560px; min-width: 0">
+<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #0075A9">STRATEGIC CAPABILITY MATRIX</p>
+<h1 style="margin: 0 0 24px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(42px, 5vw, 70px); line-height: 1.05; letter-spacing: -0.03em">One partner from AI strategy to the system that runs it.</h1>
+<p style="margin: 0; max-width: 580px; font-size: 19px; line-height: 1.6; color: #2C4457">Four practices, one delivery model. Each is built around systems that cannot fail, and each now runs with AI inside the work.</p>
+</div>
+<div class="hide-sm" aria-hidden="true" style="flex: 0 1 400px; display: flex; justify-content: center">
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none">
+<circle cx="200" cy="200" r="190" stroke="#DCE6F0"></circle>
+<circle cx="200" cy="200" r="130" stroke="#DCE6F0"></circle>
+<g class="orbit"><circle cx="200" cy="10" r="10" fill="#0075A9"></circle><circle cx="390" cy="200" r="10" fill="#4FB6DE"></circle><circle cx="200" cy="390" r="10" fill="#0075A9"></circle><circle cx="10" cy="200" r="10" fill="#3FE5A0"></circle></g>
+<g class="orbit-r"><circle cx="292" cy="108" r="6" fill="#8FDCF5"></circle><circle cx="108" cy="292" r="6" fill="#8FDCF5"></circle></g>
+<circle cx="200" cy="200" r="70" fill="#010A33"></circle>
+<path transform="translate(170 168) scale(1)" d="M47.58,56.92c-13.65,3.11-27.23-5.48-30.32-19.16-3.1-13.69,5.46-27.3,19.11-30.41,1.79-.4,3.55-.61,5.3-.63l-12.54,30.16,28.65-24.61.05-.05c-.09-.08-.19-.15-.28-.24C50.03,2.72,37.66-2.02,25.24.82,7.79,4.78-3.14,22.18.81,39.67c3.95,17.5,21.3,28.47,38.76,24.51,8.28-1.88,15.1-6.81,19.55-13.32-3.15,2.92-7.07,5.04-11.54,6.07h0Z" fill="#4FB6DE"></path>
+</svg>
+</div>
+</div>
+</header>
+
+<!-- INTERACTIVE PRACTICES -->
+<section aria-labelledby="pr-h" style="padding: 0 24px 120px">
+<h2 id="pr-h" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Our four practices</h2>
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div role="tablist" aria-label="Practices" aria-orientation="vertical" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{practices}}" as="p" hint-placeholder-count="4">
+<button class="tab" type="button" role="tab" aria-selected="{{p.selected}}" onClick="{{p.pick}}" style="display: flex; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 20px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.fg}}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{p.numColor}}">{{p.num}}</span>
+<span style="flex: 1; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 19px">{{p.name}}</span>
+<span aria-hidden="true" style="font-size: 18px">→</span>
+</button>
+</sc-for>
+</div>
+<div class="swap" key="{{cur.key}}" style="flex: 3 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE6F0; border-radius: 28px; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 28px">
+<div>
+<h3 style="margin: 0 0 12px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.02em">{{cur.name}}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #2C4457">{{cur.lead}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{cur.items}}" as="it" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; align-items: flex-start; background: #F8FAFF; border: 1px solid #DCE6F0; border-radius: 16px; padding: 16px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex: none; margin-top: 2px"><circle cx="10" cy="10" r="9" stroke="#0075A9" stroke-width="1.5"></circle><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#0075A9" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-size: 15px; font-weight: 500; line-height: 1.45">{{it}}</span></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #DCE6F0; border-radius: 20px; overflow: hidden">
+<div style="background: #F8FAFF; padding: 22px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #5B7186; margin-bottom: 8px">BEFORE AI</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5B7186">{{cur.before}}</p></div>
+<div style="background: #010A33; padding: 22px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #3FE5A0; margin-bottom: 8px">WITH AI AT ESPACE</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #F4F7FF">{{cur.after}}</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; border-top: 1px solid #DCE6F0">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B7186">PROOF · {{cur.proofWhere}}</div><div style="font-family: Montserrat, sans-serif; font-weight: 600; font-size: 18px; margin-top: 6px">{{cur.proof}}</div></div>
+<a class="btn btn-brand" href="contact.html" style="padding: 14px 22px; font-size: 15px">Discuss your project <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HORIZONTAL BEFORE / AFTER -->
+<section aria-labelledby="ba-h" class="h-track {{hTrack}}" style="background: #010A33; color: #F4F7FF">
+<div class="stage" style="display: flex; flex-direction: column; justify-content: safe center; padding: 80px 0 64px; overflow: hidden">
+<div style="max-width: 1240px; width: 100%; margin: 0 auto 44px; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="max-width: 680px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #3FE5A0">AI INSIDE THE DELIVERY TIMELINE</p>
+<h2 id="ba-h" style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; letter-spacing: -0.02em">The same six phases. A different way of working each one.</h2>
+</div>
+<div style="display: flex; gap: 20px; font-size: 14px; color: #C7D3F0">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 0; border-top: 2px dashed #8C9BD1"></span>Before AI</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 3px; background: #3FE5A0; border-radius: 2px"></span>With AI at eSpace</span>
+</div>
+</div>
+<div style="padding: 0 24px 0 max(24px, calc((100vw - 1240px) / 2))">
+<div class="{{railClass}}">
+<article class="phase" style="background: #0B1B4D; border: 1px solid #1E3373; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 26px">Discover</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8C9BD1">01</span></div>
+<div style="border-left: 2px dashed #2E4A94; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #8C9BD1; margin-bottom: 6px">BEFORE</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #8C9BD1">Weeks of reading undocumented code and interviewing whoever still remembers it.</p></div>
+<div style="border-left: 3px solid #3FE5A0; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #3FE5A0; margin-bottom: 6px">WITH AI</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #F4F7FF">Agents map dependencies, data flows and dead code; architects validate the map.</p></div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1E3373; font-family: Montserrat, sans-serif; font-weight: 600; color: #8FDCF5">Digital audit · 4 weeks</div>
+</article>
+<article class="phase" style="background: #0B1B4D; border: 1px solid #1E3373; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 26px">Define</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8C9BD1">02</span></div>
+<div style="border-left: 2px dashed #2E4A94; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #8C9BD1; margin-bottom: 6px">BEFORE</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #8C9BD1">Requirements rebuilt by hand from scattered PDFs, emails and screenshots.</p></div>
+<div style="border-left: 3px solid #3FE5A0; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #3FE5A0; margin-bottom: 6px">WITH AI</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #F4F7FF">Bilingual RAG reads Arabic and English sources and drafts traceable requirements for analysts to confirm.</p></div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1E3373; font-family: Montserrat, sans-serif; font-weight: 600; color: #8FDCF5">95%+ Arabic–English accuracy</div>
+</article>
+<article class="phase" style="background: #0B1B4D; border: 1px solid #1E3373; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 26px">Build</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8C9BD1">03</span></div>
+<div style="border-left: 2px dashed #2E4A94; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #8C9BD1; margin-bottom: 6px">BEFORE</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #8C9BD1">Every module ported by hand; tests written after the fact, if at all.</p></div>
+<div style="border-left: 3px solid #3FE5A0; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #3FE5A0; margin-bottom: 6px">WITH AI</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #F4F7FF">Engineers pair with coding agents for migration scaffolds and tests. Every change still gets human review.</p></div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1E3373; font-family: Montserrat, sans-serif; font-weight: 600; color: #8FDCF5">MVP · 4–8 weeks</div>
+</article>
+<article class="phase" style="background: #0B1B4D; border: 1px solid #1E3373; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 26px">Verify</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8C9BD1">04</span></div>
+<div style="border-left: 2px dashed #2E4A94; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #8C9BD1; margin-bottom: 6px">BEFORE</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #8C9BD1">Manual regression passes that get slower with every release.</p></div>
+<div style="border-left: 3px solid #3FE5A0; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #3FE5A0; margin-bottom: 6px">WITH AI</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #F4F7FF">Automated quality gates and AI-generated test cases run on every commit in the pipeline.</p></div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1E3373; font-family: Montserrat, sans-serif; font-weight: 600; color: #8FDCF5">Quality gates on every commit</div>
+</article>
+<article class="phase" style="background: #0B1B4D; border: 1px solid #1E3373; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 26px">Deploy</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8C9BD1">05</span></div>
+<div style="border-left: 2px dashed #2E4A94; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #8C9BD1; margin-bottom: 6px">BEFORE</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #8C9BD1">Big-bang cutovers planned around weekends, and data sent wherever the tools lived.</p></div>
+<div style="border-left: 3px solid #3FE5A0; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #3FE5A0; margin-bottom: 6px">WITH AI</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #F4F7FF">Zero-trust DevSecOps with automated compliance checks; private models on-premise or air-gapped.</p></div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1E3373; font-family: Montserrat, sans-serif; font-weight: 600; color: #8FDCF5">100% data residency</div>
+</article>
+<article class="phase" style="background: #0B1B4D; border: 1px solid #1E3373; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 26px">Operate</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8C9BD1">06</span></div>
+<div style="border-left: 2px dashed #2E4A94; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #8C9BD1; margin-bottom: 6px">BEFORE</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #8C9BD1">Alerts read by people at 3 a.m.; incidents reported by users first.</p></div>
+<div style="border-left: 3px solid #3FE5A0; padding-left: 14px"><div style="font-size: 12px; letter-spacing: 0.1em; color: #3FE5A0; margin-bottom: 6px">WITH AI</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #F4F7FF">Intelligent monitoring correlates signals and drafts the response before an engineer is paged.</p></div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1E3373; font-family: Montserrat, sans-serif; font-weight: 600; color: #8FDCF5">60% better incident response</div>
+</article>
+</div>
+</div>
+<div style="max-width: 1240px; width: 100%; margin: 40px auto 0; padding: 0 24px; display: flex; align-items: center; gap: 24px">
+<div aria-hidden="true" style="flex: 1; height: 2px; background: #1E3373; border-radius: 2px; position: relative"><div class="h-prog" style="position: absolute; inset: 0; background: #3FE5A0; border-radius: 2px"></div></div>
+<a href="ai.html" style="color: #8FDCF5; font-weight: 600; text-decoration: none; white-space: nowrap">Explore the full timeline <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+
+<!-- OPERATIONS + INDUSTRIES -->
+<section aria-labelledby="ops-h" style="padding: 120px 24px">
+<div style="max-width: 1240px; margin: 0 auto">
+<div class="reveal" style="max-width: 700px; margin-bottom: 40px"><p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #0075A9">ENTERPRISE-GRADE OPERATIONS</p><h2 id="ops-h" style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; letter-spacing: -0.02em">Structured resilience for regulated sectors.</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 80px">
+<div class="reveal" style="background: #fff; border: 1px solid #DCE6F0; border-radius: 22px; padding: 26px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #0075A9">SECURITY</div><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55">ISO-aligned practices with role-based access control.</p></div>
+<div class="reveal" style="background: #fff; border: 1px solid #DCE6F0; border-radius: 22px; padding: 26px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #0075A9">INFRASTRUCTURE</div><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55">Standardized DevOps and VPN-controlled environments.</p></div>
+<div class="reveal" style="background: #fff; border: 1px solid #DCE6F0; border-radius: 22px; padding: 26px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #0075A9">GOVERNANCE</div><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55">Dedicated delivery management and CMMI-aligned escalation.</p></div>
+<div class="reveal" style="background: #fff; border: 1px solid #DCE6F0; border-radius: 22px; padding: 26px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #0075A9">QUALITY</div><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55">Automated quality gates and continuous performance tracking.</p></div>
+</div>
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 300px"><h2 style="margin: 0 0 12px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 28px">Industries we serve</h2><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2C4457">From Tier-1 telecoms to national authorities.</p></div>
+<div style="flex: 2 1 600px; display: flex; flex-wrap: wrap; gap: 10px">
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Government &amp; public sector</span>
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Banking &amp; fintech</span>
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Healthcare</span>
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Telecommunications</span>
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Labor &amp; workforce</span>
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Oil &amp; gas</span>
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Maritime</span>
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Education</span>
+<span class="chip" style="border: 1px solid #C4D5E6; border-radius: 999px; padding: 12px 20px; font-weight: 500">Retail</span>
+</div>
+</div>
+<div class="reveal" style="margin-top: 56px; padding-top: 40px; border-top: 1px solid #DCE6F0; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 300px"><h2 style="margin: 0 0 12px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 28px">Technical stack</h2><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2C4457">Tools serve the outcome, never the other way round.</p></div>
+<div style="flex: 2 1 600px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; font-size: 15px">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0075A9; margin-bottom: 10px">AI</div><div style="line-height: 1.9">Python · LangChain · PyTorch · vector databases</div></div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0075A9; margin-bottom: 10px">ENGINE</div><div style="line-height: 1.9">Node.js · Go · Ruby on Rails</div></div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0075A9; margin-bottom: 10px">INFRA</div><div style="line-height: 1.9">Kubernetes · Docker · sovereign cloud</div></div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #0075A9; margin-bottom: 10px">EDGE</div><div style="line-height: 1.9">Android Auto · Kotlin · Swift · Flutter</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section aria-labelledby="cta-h" style="padding: 0 24px 112px">
+<div class="reveal" style="max-width: 1240px; margin: 0 auto; background: #0075A9; color: #fff; border-radius: 36px; padding: clamp(40px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="max-width: 640px"><h2 id="cta-h" style="margin: 0 0 16px; font-family: Montserrat, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.02em">Start with a discovery workshop.</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E7F3FA">Bring the system you are most worried about. We will bring the map.</p></div>
+<a class="btn btn-white" href="contact.html" style="padding: 17px 28px; font-size: 16px">Book a consultation <span aria-hidden="true">→</span></a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid #DCE6F0; padding: 72px 24px 40px; background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
+<div style="flex: 1 1 280px; max-width: 340px">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQzIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMTQzIDMwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMzEyXzQyNTkpIj4KPHBhdGggZD0iTTIxLjY4NjUgMjUuOTQzNUMxNS40NjUgMjcuMzYxIDkuMjc1NCAyMy40NDU4IDcuODY3MDEgMTcuMjEwNkM2LjQ1NDA3IDEwLjk3MDggMTAuMzU1NiA0Ljc2NzU1IDE2LjU3NzEgMy4zNTAwNEMxNy4zOTMgMy4xNjc3MyAxOC4xOTUyIDMuMDcyMDEgMTguOTkyOCAzLjA2MjlMMTMuMjc3MiAxNi44MDk1TDI2LjMzNTYgNS41OTI1MkwyNi4zNTg0IDUuNTY5NzNDMjYuMzE3MyA1LjUzMzI3IDI2LjI3MTggNS41MDEzNyAyNi4yMzA3IDUuNDYwMzRDMjIuODAzMiAxLjIzOTc0IDE3LjE2NTEgLTAuOTIwNjk1IDExLjUwNDIgMC4zNzM3NDRDMy41NTA3IDIuMTc4NjcgLTEuNDMxMDcgMTAuMTA5NCAwLjM2OTI5MiAxOC4wODExQzIuMTY5NjYgMjYuMDU3NCAxMC4wNzc2IDMxLjA1NzQgMTguMDM1NyAyOS4yNTI1QzIxLjgwOTYgMjguMzk1NiAyNC45MTgxIDI2LjE0ODYgMjYuOTQ2MyAyMy4xODE0QzI1LjUxMDYgMjQuNTEyMyAyMy43MjM5IDI1LjQ3ODYgMjEuNjg2NSAyNS45NDhWMjUuOTQzNVoiIGZpbGw9IiMwMDc1QTkiLz4KPHBhdGggZD0iTTcyLjQwNzYgMjIuNzY2N1YzMC4wMDAxSDY4LjQ4MzNWOC4wNzY2OEg3Mi4xMDIzVjEwLjEwOTVDNzUuMDU1OCA2LjcwNDc2IDgwLjY3MTEgNi45NDE3NyA4My41NjUzIDEwLjMwMDlDODYuMzI3NCAxMy41MDUxIDg2LjM1MDIgMTguOTkyOCA4My41Mjg5IDIyLjE2NTFDODAuNzA3NiAyNS4zMzc0IDc1LjUwMjUgMjUuNzg0MSA3Mi40MDMxIDIyLjc2NjdINzIuNDA3NlpNNzYuNjkyMSAxMS4xODk3QzcwLjc0ODYgMTEuNDg2IDcwLjc2MjMgMjAuOTgwMSA3Ni42NjkzIDIxLjMzNTZDODMuMjIzNSAyMS43Mjc1IDgzLjQzMzIgMTAuODUyNCA3Ni42OTIxIDExLjE4OTdaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik0xMDEuMTUgMTAuMjU5OVY4LjA3NjY4SDEwNC44NDZWMjQuNDI1OEgxMDEuMTVWMjIuMzE1NUMxMDAuMTU2IDIzLjQ2NDEgOTguOTU3NiAyNC4yODQ1IDk3LjQ1MzUgMjQuNjEyN0M5MC41MTE4IDI2LjEzNSA4NS44MTcyIDE5LjAwMTkgODguMjY5MyAxMi44MDMyQzkwLjI5NzYgNy42NzU1OSA5Ny4zOTg4IDYuMTA3NjggMTAxLjE1IDEwLjI1OTlaTTk1Ljg1MzcgMTEuMTg5N0M5Mi4zMDc2IDExLjQ5MDUgOTAuNzI2IDE1LjQ1NTkgOTIuMDM0MiAxOC41MDA2QzkzLjgwNzIgMjIuNjM5MSA5OS44NjkyIDIyLjExOTUgMTAwLjg3MiAxNy43MDc1QzEwMS42NTYgMTQuMjYxNyA5OS42NTQ5IDEwLjg2NjEgOTUuODUzNyAxMS4xODk3WiIgZmlsbD0iIzEyMTIxMiIvPgo8cGF0aCBkPSJNNTAuNTMzOSAxNy40OTMzSDM3Ljg2MjlDMzguNDQ2MyAyMS43Njg2IDQ0Ljg1OTMgMjIuOTQ5MSA0Ni44ODMgMTkuMTUyM0w0OS45MjMxIDIxLjA0MzlDNTAuMDE0MyAyMS4xOTg4IDQ5LjI4OTYgMjIuMDczOSA0OS4xMzkxIDIyLjI0MjZDNDYuODUxMSAyNC43OTk2IDQyLjY3MTUgMjUuMzU1NiAzOS41MDM4IDI0LjMzMDFDMzAuNTcwMyAyMS40MzEzIDMyLjgyNjUgNy4wMzc0OCA0My4xMDQ1IDcuNjk4MzhDNDguMDkwOCA4LjAxNzQzIDUxLjMyMjQgMTIuNjkzOCA1MC41MjkzIDE3LjQ5MzNINTAuNTMzOVpNNDYuODM3NCAxNC43MDg0QzQ2LjA3MTcgOS40MjU4MSAzOC42Mjg3IDkuNTM1MiAzNy44NjI5IDE0LjcwODRINDYuODM3NFoiIGZpbGw9IiMxMjEyMTIiLz4KPHBhdGggZD0iTTEyOS4zNTkgMTcuNDkzM0MxMzAuMDI5IDIxLjczMjEgMTM2LjM2OSAyMi45OTAxIDEzOC4zNzUgMTkuMTQ3OEwxNDEuNDk3IDIxLjE0NDFDMTQwLjI0MyAyMy4wNzIxIDEzOC40MzkgMjQuMjM0NCAxMzYuMTY0IDI0LjYyMThDMTMyLjQyMiAyNS4yNjQ1IDEyOC41NTcgMjQuMTQ3OCAxMjYuNjA2IDIwLjcyOTRDMTIzLjgxMiAxNS44MzQyIDEyNi4yODcgOS4xNTIzNCAxMzEuOTIxIDcuODgwNjlDMTM3LjkxNCA2LjUzMTU2IDE0Mi45MDEgMTEuMzI2NSAxNDIuMTA4IDE3LjMwMThMMTQxLjk5NCAxNy40ODg3SDEyOS4zNTlWMTcuNDkzM1pNMTM4LjMzOCAxNC43MDg0QzEzNy42MzYgOS40MDc1OCAxMzAuMTY2IDkuNTQ4ODggMTI5LjM2NCAxNC43MDg0SDEzOC4zMzhaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik0xMjMuOTI2IDEzLjA0NDhMMTIwLjQzIDE0LjMzNDdDMTE5LjYzNyAxMS45MDA3IDExNy4zNTggMTAuNzAyIDExNC44NzQgMTEuNDI2N0MxMTAuNzMxIDEyLjYzOTEgMTEwLjQ5NCAxOS4yNTcyIDExNC4zNzMgMjAuODkzNUMxMTYuODI5IDIxLjkzMjYgMTE5LjgxNSAyMC44NTcgMTIwLjQ1NyAxOC4xNjc4TDEyMy45OTQgMTkuNTMwNkMxMjQuMjA0IDE5LjgyNjkgMTIzLjAxOSAyMS42MjczIDEyMi43NTkgMjEuOTM3MkMxMTkuNzg3IDI1LjQ1MTMgMTEzLjk4NSAyNS43MzM5IDExMC41MzUgMjIuNzY2N0MxMDYuNDQyIDE5LjI0ODEgMTA2Ljc2MSAxMi4yNzkgMTExLjIyOCA5LjIyMDcxQzExNS42OTQgNi4xNjIzNyAxMjIuMzYzIDcuNzYyMTggMTIzLjkyMSAxMy4wNDQ4SDEyMy45MjZaIiBmaWxsPSIjMTIxMjEyIi8+CjxwYXRoIGQ9Ik02NS4yMzc4IDExLjIzNTNMNjEuNzczOSAxMi41MjUyQzYxLjUxNDEgMTAuNjA2MyA1Ny43OTAzIDEwLjA0MTEgNTYuOTc5IDExLjYxODJDNTUuODUzMiAxMy44MTA1IDU5Ljk5MTcgMTQuNDEyMSA2MS4zMDQ0IDE0Ljg0MDZDNjMuMTE4NCAxNS40MzMxIDY1LjEzNzYgMTYuMjg1NCA2NS42NDgxIDE4LjMzNjVDNjcuNDc1OCAyNS42NzkyIDU1LjA3MzggMjYuODk2MiA1Mi4zNjY0IDIxLjUwNDJDNTIuMjcwNyAyMS4zMTI4IDUxLjk2MDcgMjAuNzQzIDUyLjA3NDcgMjAuNTc5TDU1LjMzODEgMTkuMzExOUw1NS40NzAzIDE5LjM3NTdDNTYuMDc2NSAyMS4yNzYzIDU4LjIxNDEgMjEuOTgyOCA2MC4wNTEgMjEuNjEzNkM2MS44Njk2IDIxLjI0OSA2Mi40NDM5IDE5LjQ1NzcgNjAuODEyMSAxOC40MDk0QzU4LjU1MTQgMTYuOTYgNTQuMjg1MiAxNy4wOTY3IDUzLjA4MiAxNC4xNTIzQzUyLjIxNiAxMi4wMzI5IDUzLjA5MTEgOS43MzU3NSA1NS4wMzI3IDguNjE0NTFDNTcuOTkwOCA2LjkwOTg2IDY0LjE4NSA3LjMwNjQgNjUuMjMzMyAxMS4yMzA3TDY1LjIzNzggMTEuMjM1M1oiIGZpbGw9IiMxMjEyMTIiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8zMTJfNDI1OSI+CjxyZWN0IHdpZHRoPSIxNDIuMTkiIGhlaWdodD0iMzAuMDAwNCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt="eSpace" style="height: 30px; width: auto; display: block">
+<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: #5B7186">Engineering the agentic future on 25 years of precision.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">Company</span><a href="about.html" style="color: #5B7186; text-decoration: none">About eSpace</a><a href="success-stories.html" style="color: #5B7186; text-decoration: none">Success stories</a><a href="about.html" style="color: #5B7186; text-decoration: none">Careers</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">Services</span><a href="services.html" style="color: #5B7186; text-decoration: none">Legacy modernization</a><a href="ai.html" style="color: #5B7186; text-decoration: none">Agentic AI</a><a href="services.html" style="color: #5B7186; text-decoration: none">DevSecOps &amp; cloud</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">Contact</span><a href="mailto:sales@espace.com.eg" style="color: #5B7186; text-decoration: none">sales@espace.com.eg</a><a href="tel:+201005642546" style="color: #5B7186; text-decoration: none">+20 100 564 2546</a><a href="contact.html" style="color: #5B7186; text-decoration: none">Book a consultation</a></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #DCE6F0; font-size: 13px; color: #5B7186"><span>© 2026 eSpace for Software Development</span><span>Privacy · Terms · Security &amp; compliance</span></div>
+</div>
+</footer>
+</div>
+</template>
+<script>
+/* Minimal runtime: renders the page template, keeps state, handles events. */
+(function () {
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    schedule();
+  };
+  DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.DCLogic = DCLogic;
+
+  var comp, root, tpl, pending = false;
+  function schedule() {
+    if (pending || !root) return;
+    pending = true;
+    (window.queueMicrotask || setTimeout)(function () { pending = false; update(); });
+  }
+
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null ? '' : String(v); });
+  }
+  function setHandler(el, evt, fn) {
+    el.__h = el.__h || {}; el.__l = el.__l || {};
+    if (!el.__l[evt]) {
+      el.__l[evt] = 1;
+      el.addEventListener(evt, function (e) { var f = el.__h[evt]; if (f) f(e); });
+    }
+    el.__h[evt] = fn;
+  }
+
+  function build(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.appendChild(document.createTextNode(HOLE.test(node.nodeValue) ? interp(node.nodeValue, scope) : node.nodeValue));
+      HOLE.lastIndex = 0;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var list = lookup((node.getAttribute('list') || '').replace(/[{}]/g, ''), scope) || [];
+      var as = node.getAttribute('as') || 'item';
+      for (var i = 0; i < list.length; i++) {
+        var s = Object.assign({}, scope); s[as] = list[i]; s.$index = i;
+        kids(node, s, out);
+      }
+      return;
+    }
+    if (tag === 'sc-if') {
+      if (lookup((node.getAttribute('value') || '').replace(/[{}]/g, ''), scope)) kids(node, scope, out);
+      return;
+    }
+    var el = node.cloneNode(false);
+    var attrs = Array.prototype.slice.call(node.attributes);
+    for (var a = 0; a < attrs.length; a++) {
+      var name = attrs[a].name, val = attrs[a].value;
+      if (name.indexOf('hint-') === 0) { el.removeAttribute(name); continue; }
+      var m = val.match(WHOLE);
+      if (/^on[a-z]+$/i.test(name) && m) {
+        el.removeAttribute(name);
+        var fn = lookup(m[1], scope);
+        if (typeof fn === 'function') setHandler(el, name.slice(2).toLowerCase(), fn);
+        continue;
+      }
+      if (name === 'key') { el.removeAttribute('key'); el.setAttribute('data-dc-key', interp(val, scope)); continue; }
+      if (val.indexOf('{{') >= 0) {
+        var v = m ? lookup(m[1], scope) : interp(val, scope);
+        if (v === false || v == null) { el.removeAttribute(name); if (m && /^aria-/.test(name)) el.setAttribute(name, 'false'); }
+        else el.setAttribute(name, String(v));
+      }
+    }
+    kids(node, scope, el);
+    out.appendChild(el);
+  }
+  function kids(node, scope, out) {
+    var src = node.content || node;
+    for (var c = src.firstChild; c; c = c.nextSibling) build(c, scope, out);
+  }
+
+  function sameKind(a, b) {
+    if (a.nodeType !== b.nodeType) return false;
+    if (a.nodeType !== 1) return true;
+    return a.namespaceURI === b.namespaceURI && a.localName === b.localName &&
+      a.getAttribute('data-dc-key') === b.getAttribute('data-dc-key');
+  }
+  function morph(o, n) {
+    if (o.nodeType === 3 || o.nodeType === 8) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i].name; if (!n.hasAttribute(at)) o.removeAttribute(at); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    if (n.__h) for (var e in n.__h) setHandler(o, e, n.__h[e]);
+    if (o.__h) for (var e2 in o.__h) if (!n.__h || !n.__h[e2]) o.__h[e2] = null;
+    morphKids(o, n);
+  }
+  function morphKids(o, n) {
+    var oc = Array.prototype.slice.call(o.childNodes), nc = Array.prototype.slice.call(n.childNodes);
+    for (var i = 0; i < nc.length; i++) {
+      if (i < oc.length) {
+        if (sameKind(oc[i], nc[i])) morph(oc[i], nc[i]);
+        else o.replaceChild(nc[i], oc[i]);
+      } else o.appendChild(nc[i]);
+    }
+    for (var j = nc.length; j < oc.length; j++) o.removeChild(oc[j]);
+  }
+
+  function render() {
+    var frag = document.createDocumentFragment();
+    kids(tpl, comp.renderVals() || {}, frag);
+    return frag;
+  }
+  function update() {
+    var holder = document.createElement('div');
+    holder.appendChild(render());
+    morphKids(root, holder);
+  }
+
+  window.DCBoot = function (Component) {
+    root = document.getElementById('dc-root');
+    tpl = document.getElementById('dc-tpl');
+    comp = new Component({});
+    if (!comp.state) comp.state = {};
+    root.appendChild(render());
+    if (typeof comp.componentDidMount === 'function') comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 1 };
+  }
+  renderVals() {
+    var self = this;
+    var data = [
+      { name: 'Strategy & AI Advisory', lead: 'Decide where AI and modernization pay back before you commit budget, with sovereignty and compliance designed in from the first workshop.', items: ['Enterprise AI readiness & strategy', 'Sovereign intelligence mapping', 'Rapid AI feasibility & MVP prototyping', 'National-level open-source strategy'], before: 'Strategy decks built on vendor claims and assumptions about data nobody has inspected.', after: 'Recommendations grounded in an audit of your real data, code and constraints, scored by expected return.', proofWhere: 'ROADMAP', proof: 'Audit in 4 weeks · MVP in 4–8 weeks' },
+      { name: 'Mission-Critical Engineering', lead: 'Platforms that carry national traffic: microservices, web and mobile ecosystems, and the hard work of moving off legacy cores without stopping them.', items: ['Scalable microservice architectures', 'Legacy systems modernization', 'High-velocity web & mobile ecosystems', 'Enterprise API design & orchestration'], before: 'Hand-ported modules, tests written after the fact, and long cutover weekends.', after: 'Coding agents scaffold migrations and tests; engineers review every change; cutovers are incremental.', proofWhere: 'EGYPT · ELECTIONS', proof: '300M+ inquiries, zero downtime' },
+      { name: 'DevSecOps & Cloud', lead: 'Infrastructure that stays secure and compliant as it scales, on sovereign cloud where your regulator requires it.', items: ['Zero-trust security architectures', 'Sovereign cloud deployment', 'Automated scalability & CI/CD pipelines', 'Compliance-first engineering'], before: 'Compliance evidence gathered by hand; cloud costs reviewed after the bill arrives.', after: 'Compliance checks run in the pipeline; predictive analytics and intelligent monitoring tune cost and resilience.', proofWhere: 'AI ADVANTAGE', proof: '20–30% lower cloud costs' },
+      { name: 'Agentic AI & Frontier Tech', lead: 'Agents that do real work inside your systems, on models you control, in Arabic and English.', items: ['Multi-agent orchestration', 'Advanced RAG architectures', 'Custom LLM fine-tuning & optimization', 'Intelligent document processing'], before: 'Teams read, classify and cross-reference documents by hand, one case at a time.', after: 'Specialized agents extract, search and draft analysis; accountable people make the decision.', proofWhere: 'SAUDI ARABIA · SAIP', proof: '45K+ trademark requests processed' }
+    ];
+    var i0 = this.state.tab;
+    var practices = data.map(function (d, i) {
+      var sel = i === i0;
+      return { name: d.name, num: '0' + (i + 1), selected: sel ? 'true' : 'false', pick: function () { self.setState({ tab: i }); }, bg: sel ? '#010A33' : '#FFFFFF', fg: sel ? '#F4F7FF' : '#0B2138', border: sel ? '#010A33' : '#DCE6F0', numColor: sel ? '#3FE5A0' : '#0075A9' };
+    });
+    var c = data[i0];
+    return { practices: practices, cur: { key: 'tab' + i0, name: c.name, lead: c.lead, items: c.items, before: c.before, after: c.after, proofWhere: c.proofWhere, proof: c.proof } };
+  }
+}
+DCBoot(Component);
+</script>
+</body>
+</html>
